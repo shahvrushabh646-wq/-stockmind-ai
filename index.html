@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="StockMind AI — a research workspace for Indian equities.">
+<title>StockMind AI | Indian Equity Research</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1a2b;--panel2:#101f33;--line:#20334b;--muted:#91a4bc;--text:#edf4ff;--green:#38d39f;--blue:#69a9ff;--amber:#f4bd63}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#163354 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}.wrap{max-width:1120px;margin:auto;padding:22px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1b8f78,#245caa);display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;font-size:18px;letter-spacing:.08em}.brand small,.muted{color:var(--muted)}.pill{border:1px solid #245c4e;background:#0c2b29;color:#7de5bd;padding:6px 10px;border-radius:99px;font-size:12px}
+.hero{padding:26px 0 22px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(29px,6vw,48px);line-height:1.08;margin:10px 0}.hero p{max-width:650px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.panel{background:linear-gradient(160deg,rgba(17,34,55,.96),rgba(10,22,37,.96));border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.research{grid-column:span 7}.overview{grid-column:span 5}.agents{grid-column:span 12}.panel h2{font-size:16px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 15px}.fieldlabel{display:block;color:#b7c7da;font-size:12px;margin:13px 0 6px}.inputrow{display:flex;gap:8px}.inputrow input{min-width:0;flex:1;background:#071321;border:1px solid #2a405b;color:var(--text);border-radius:10px;padding:12px;outline:none}.inputrow input:focus{border-color:var(--blue)}.btn{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,#168b71,#1769a8);color:white;font-weight:750;cursor:pointer}.btn:active{transform:translateY(1px)}.mode{display:flex;gap:8px;flex-wrap:wrap}.mode button{background:#0a1727;border:1px solid var(--line);color:#c4d3e5;border-radius:9px;padding:8px 11px;cursor:pointer}.mode button.active{border-color:#348d78;background:#10332f;color:#8af0c9}.notice{margin-top:14px;padding:11px 12px;background:#13263b;border:1px solid #29435f;border-radius:10px;color:#a9bdd5;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#091626;border:1px solid #1e3148;border-radius:12px;padding:13px}.metric b{display:block;font-size:23px}.metric span{color:var(--muted);font-size:11px}.agentgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.agent{background:#091626;border:1px solid #1d3047;border-radius:12px;padding:12px;min-height:98px}.agent .num{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.1em}.agent b{display:block;font-size:12px;margin:5px 0}.agent small{font-size:11px;color:var(--muted)}.state{display:inline-block;margin-top:7px;color:#f2c878;font-size:10px}.footer{color:#72869e;font-size:11px;text-align:center;padding:24px 0 0}.statusline{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin-top:14px}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}@media(max-width:760px){.research,.overview{grid-column:span 12}.agentgrid{grid-template-columns:repeat(2,1fr)}.top{margin-bottom:14px}.wrap{padding:16px 13px 35px}}@media(min-width:761px) and (max-width:950px){.agentgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="logo">S</div><div><strong>STOCKMIND <span style="color:var(--green)">AI</span></strong><small>Indian equity research workspace</small></div></div><span class="pill">● FREE BUILD</span></header>
+<section class="hero"><div class="eyebrow">10 specialist research roles</div><h1>Research stocks with<br><span style="color:var(--green)">more than one lens.</span></h1><p>A structured research workspace for NIFTY 200 stocks — fundamentals, technicals, institutional activity, news and risk, brought together in one report.</p></section>
+<section class="grid">
+<div class="panel research"><h2>Start a research task</h2><p class="sub">Choose a stock or prepare a market-wide scan.</p>
+<label class="fieldlabel" for="symbol">NSE symbol or company name</label><div class="inputrow"><input id="symbol" placeholder="e.g. RELIANCE, TCS, HDFCBANK" autocomplete="off"><button class="btn" id="researchBtn">Prepare research</button></div>
+<label class="fieldlabel">Research mode</label><div class="mode"><button class="active" data-mode="both">Both</button><button data-mode="scan">NIFTY 200 scan</button><button data-mode="deep">Deep research</button></div>
+<div class="notice" id="notice">Research engine is not connected yet. This first version is the website shell; live data and AI agents will be added in later steps.</div>
+</div>
+<div class="panel overview"><h2>Agent control room</h2><p class="sub">One coordinator · ten specialist roles</p><div class="metrics"><div class="metric"><b>10</b><span>Specialist agents planned</span></div><div class="metric"><b>1</b><span>Orchestrator planned</span></div><div class="metric"><b>0</b><span>Paid APIs required</span></div><div class="metric"><b>₹0</b><span>Target operating cost</span></div></div><div class="statusline"><i class="dot"></i> AI engine: not connected</div></div>
+<div class="panel agents"><h2>Research team</h2><p class="sub">These are the ten defined roles. They are not running until the research engine is connected.</p><div class="agentgrid" id="agents"></div></div>
+</section>
+<div class="footer">StockMind AI · Research and education only · Not investment advice · Verify all figures against official filings and exchange sources.</div>
+</main>
+<script>
+const team=[["01","Fundamental","Revenue, profit, debt and cash flow"],["02","Technical","Trend, momentum and key levels"],["03","FII / DII","Institutional ownership changes"],["04","Promoter","Shareholding and pledged shares"],["05","News & filings","Results, disclosures and events"],["06","Valuation","PE, PB and valuation context"],["07","Sector","Industry trends and peers"],["08","Risk","Red flags and downside scenarios"],["09","Volume","Volume, delivery and participation"],["10","Market context","NIFTY, breadth and global cues"]];
+document.getElementById("agents").innerHTML=team.map(a=>'<div class="agent"><span class="num">AGENT '+a[0]+'</span><b>'+a[1]+'</b><small>'+a[2]+'</small><div class="state">○ Awaiting engine</div></div>').join("");
+let selected="both";document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));}));
+document.getElementById("researchBtn").addEventListener("click",()=>{const s=document.getElementById("symbol").value.trim();document.getElementById("notice").textContent=s?"Research request saved in this page: "+s+" · Mode: "+selected+". The live AI/data engine is not connected yet.":"Enter an NSE symbol or company name first.";});
+</script>
+</body>
+</html>
