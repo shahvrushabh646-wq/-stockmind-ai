@@ -1,0 +1,7 @@
+import{AGENTS}from"./agents.js";
+export function makeReport(symbol,market,agents,error){
+ const known=market?[market.candles.length+" daily candles returned.", "Last candle date: "+market.candles.at(-1).date+".","Last close: "+market.candles.at(-1).close.toFixed(2)+" "+market.currency+".","Endpoint exchange label: "+market.exchange+"."]:["No usable market price history retrieved."];
+ const missing=["Latest audited and quarterly financial statements","Verified valuation and peer comparison","Official FII/DII shareholding trend","Promoter pledge and promoter holding","NSE/BSE announcements and current news","Sector relative strength and market breadth","Exchange delivery statistics"];
+ return{symbol,verdict:"NO TRADE",known,missing,agents,error,source:market?.source||"No price source",generated:new Date().toLocaleString(),summary:market&&market.candles.length>=50?"A limited technical snapshot is available, but essential fundamental, institutional, governance and event evidence is missing. The system therefore withholds a trade setup.":"Evidence is insufficient for a responsible trade assessment. No trade setup is issued.",risks:["Public chart data is unofficial and may be delayed or incomplete.","Verify price and corporate actions with NSE/BSE and your broker.","Do not use this report alone to enter a position.","No entry, target or stop-loss is issued without verified supporting evidence."]};
+}
+export{AGENTS};
