@@ -20,7 +20,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Scan NIFTY 200
+      - name: Scan all active NSE + BSE equities
         run: python scripts/scan_market.py
       - name: Save latest scan
         run: |
@@ -38,6 +38,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No scan file changes to commit"
           else
-            git commit -m "chore: refresh scheduled NIFTY 200 scan"
+            git commit -m "chore: refresh scheduled NSE + BSE equity scan"
             git push
           fi
