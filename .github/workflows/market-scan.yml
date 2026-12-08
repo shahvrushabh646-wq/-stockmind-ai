@@ -1,0 +1,42 @@
+name: StockMind scheduled market scan
+
+on:
+  workflow_dispatch:
+  schedule:
+    # India market hours (IST 09:15–15:30), weekdays. GitHub cron uses UTC.
+    - cron: "15,45 3-9 * * 1-5"
+    - cron: "0 10 * * 1-5"
+    # One post-market refresh at 16:30 IST.
+    - cron: "0 11 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stockmind-market-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan NIFTY 200
+        run: python scripts/scan_market.py
+      - name: Save latest scan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/latest-scan.json
+          if git diff --cached --quiet; then
+            echo "No scan file changes to commit"
+          else
+            git commit -m "chore: refresh scheduled NIFTY 200 scan"
+            git push
+          fi
