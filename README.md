@@ -45,3 +45,7 @@ A GitHub Actions workflow is included at `.github/workflows/market-scan.yml`. It
 The Python scanner fetches the current NIFTY 200 constituent CSV from Nifty Indices and attempts daily price/volume history from Yahoo Finance's public chart endpoint. It writes `docs/latest-scan.json`; the Vercel dashboard reads this file and refreshes the displayed snapshot every two minutes. GitHub Actions scheduling is best-effort, not a guaranteed real-time service. The public Yahoo endpoint is unofficial and can be blocked, delayed, or rate-limited.
 
 **Important:** this scheduled job is a technical shortlist, not ten autonomous AI analysts and not a buy/sell signal. It does not yet verify audited financials, valuation, official FII/DII shareholding, promoter pledge, NSE/BSE delivery statistics, or current news. No trade is recommended from the score alone. The dashboard must show missing data honestly.
+
+
+## Expanded NSE + BSE universe
+The scheduled universe builder now combines the official NSE active equity master with BSE's active equity scrip list and deduplicates cross-listed companies by ISIN where available. Eligible equity series include main-board and SME equity; ETFs, mutual funds, debt and preference instruments are excluded. BSE-exclusive records are represented by their BSE scrip code for price-history lookup. The public Yahoo Finance chart endpoint remains unofficial and may not provide reliable history for every BSE-exclusive security. Coverage is reported; a partial data pull must never be described as a complete market scan.
