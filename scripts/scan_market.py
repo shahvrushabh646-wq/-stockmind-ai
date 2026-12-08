@@ -25,7 +25,7 @@ NSE_SME_URLS = [
 BSE_URLS = [
     "https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w?Group=&Scripcode=&industry=&segment=Equity&status=Active",
 ]
-YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{}?range=6mo&interval=1d"
+YAHOO_HOSTS = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
 EQUITY_SERIES = {"EQ", "BE", "BZ", "SM", "ST", "SZ"}
 
 def get(url, referer="https://www.nseindia.com/", timeout=25, attempts=3):
@@ -150,11 +150,21 @@ def build_universe():
 def avg(values):
     return sum(values) / len(values) if values else None
 
+def get_yahoo_chart(ticker):
+    errors = []
+    for host in YAHOO_HOSTS:
+        url = f"https://{host}/v8/finance/chart/{ticker}?range=6mo&interval=1d"
+        try:
+            return get(url, "https://finance.yahoo.com/", timeout=20, attempts=2)
+        except Exception as exc:
+            errors.append(f"{host}: {str(exc)[:140]}")
+    raise RuntimeError(" | ".join(errors))
+
 def scan_one(item):
     errors = []
     for ticker in item["tickers"]:
         try:
-            raw = get(YAHOO.format(ticker), "https://finance.yahoo.com/", timeout=20, attempts=2)
+            raw = get_yahoo_chart(ticker)
             payload = json.loads(raw.decode("utf-8"))
             result = (payload.get("chart", {}).get("result") or [None])[0]
             if not result:
