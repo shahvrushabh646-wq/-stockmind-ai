@@ -2,6 +2,11 @@ name: StockMind scheduled market scan
 
 on:
   workflow_dispatch:
+  push:
+    branches: [Main]
+    paths:
+      - '.github/workflows/market-scan.yml'
+      - 'scripts/scan_market.py'
   schedule:
     # One reliable daily full-universe attempt after the Indian cash-market close (16:45 IST).
     - cron: "15 11 * * 1-5"
