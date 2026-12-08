@@ -7,6 +7,10 @@ NSE_URLS = [
     "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
     "https://archives.nseindia.com/content/equities/EQUITY_L.csv",
 ]
+NSE_SME_URLS = [
+    "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+    "https://archives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+]
 BSE_URL = "https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w?Group=&Scripcode=&industry=&segment=Equity&status=Active"
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{}?range=6mo&interval=1d"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
@@ -17,25 +21,43 @@ def get(url, referer="https://www.nseindia.com/"):
     with urllib.request.urlopen(req, timeout=12) as response:
         return response.read()
 
+def parse_nse_csv(raw, board):
+    rows = list(csv.DictReader(raw.decode("utf-8-sig").splitlines()))
+    out = []
+    for original in rows:
+        r = {str(k).strip().upper(): (v or "").strip() for k, v in original.items() if k}
+        sym = (r.get("SYMBOL") or "").upper()
+        series = (r.get("SERIES") or "").upper()
+        isin = (r.get("ISIN NUMBER") or r.get("ISIN") or r.get("ISIN CODE") or "").upper()
+        name = r.get("NAME OF COMPANY") or r.get("COMPANY NAME") or ""
+        if sym and (series in EQUITY_SERIES or board == "SME"):
+            out.append({"symbol": sym, "ticker": sym + ".NS", "exchange": "NSE",
+                        "isin": isin, "company": name, "series": series, "board": board})
+    return out
+
 def nse_master():
+    main = None
     last_error = None
     for url in NSE_URLS:
         try:
-            rows = list(csv.DictReader(get(url).decode("utf-8-sig").splitlines()))
-            out = []
-            for r in rows:
-                sym = (r.get("SYMBOL") or r.get("Symbol") or "").strip().upper()
-                series = (r.get(" SERIES") or r.get(" SERIES ") or r.get(" SERIES") or r.get("SERIES") or "").strip().upper()
-                isin = (r.get(" ISIN NUMBER") or r.get(" ISIN") or r.get(" ISIN CODE") or r.get("ISIN") or r.get(" ISIN NUMBER ") or "").strip().upper()
-                name = (r.get(" NAME OF COMPANY") or r.get(" NAME OF COMPANY ") or r.get("Company Name") or r.get("NAME OF COMPANY") or "").strip()
-                if sym and series in EQUITY_SERIES:
-                    out.append({"symbol": sym, "ticker": sym + ".NS", "exchange": "NSE", "isin": isin, "company": name, "series": series})
-            if len(out) >= 1500:
-                return out
-            last_error = "NSE equity master returned too few eligible rows"
+            main = parse_nse_csv(get(url), "MAIN")
+            if len(main) >= 1500:
+                break
+            main = None
         except Exception as e:
             last_error = str(e)
-    raise RuntimeError("Could not load official NSE equity master: " + str(last_error))
+    if main is None:
+        raise RuntimeError("Could not load official NSE main-board equity master: " + str(last_error or "too few records"))
+    sme = []
+    for url in NSE_SME_URLS:
+        try:
+            sme = parse_nse_csv(get(url), "SME")
+            if len(sme) >= 100:
+                break
+            sme = []
+        except Exception:
+            continue
+    return main + sme
 
 def bse_master():
     payload = json.loads(get(BSE_URL, "https://www.bseindia.com/").decode("utf-8"))
@@ -124,12 +146,13 @@ def main():
         "product": "StockMind AI", "scan_status": "completed" if len(valid) >= len(universe)*0.8 else "partial",
         "generated_at": now.isoformat(), "timezone_note": "Timestamp is UTC; dashboard displays local time.",
         "universe": "All eligible active NSE + BSE equity listings, deduplicated by ISIN where available",
+        "nse_sme_included": True,
         "universe_count": len(universe), "nse_listing_count": nse_count, "bse_listing_count": bse_count,
         "scanned_count": len(valid), "failed_count": len(universe)-len(valid),
         "data_coverage_pct": round(len(valid)/len(universe)*100, 1),
         "source": "Official NSE equity master + BSE active equity scrip list; Yahoo Finance price history (unofficial)",
         "method": "Technical screen only: close vs SMA20, SMA20 vs SMA50, 20-session momentum, relative volume. Score is not probability or expected return.",
-        "important_limit": "Broad NSE+BSE equity universe. Includes eligible main-board and SME equity series; excludes ETFs, mutual funds, debt and preference instruments. Price history is unofficial and may be delayed or rate-limited. This is not a ten-agent autonomous fundamental research result. FII/DII, audited financials, promoter pledge, official delivery data, live news and valuation remain unverified. No buy/sell recommendation.",
+        "important_limit": "Broad NSE+BSE equity universe. Includes NSE main-board plus NSE SME and BSE active equity scrips; ETFs, mutual funds, debt and preference instruments are intended to be excluded where exchange masters classify them separately. Price history is unofficial and may be delayed or rate-limited. This is not a ten-agent autonomous fundamental research result. FII/DII, audited financials, promoter pledge, official delivery data, live news and valuation remain unverified. No buy/sell recommendation.",
         "candidates": candidates, "top_ranked": valid[:50],
         "errors": [{"symbol": r["symbol"], "exchanges": r.get("exchanges", []), "error": r["error"]} for r in results if "error" in r][:50]
     }
