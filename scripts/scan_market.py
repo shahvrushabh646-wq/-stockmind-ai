@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Resilient NSE/BSE equity technical scan. Never labels partial source coverage as complete."""
 import concurrent.futures
+from collections import Counter
 import csv
 import datetime as dt
 import json
@@ -229,6 +230,8 @@ def main():
     valid.sort(key=lambda r: (r["score"], r["return_20d_pct"]), reverse=True)
     candidates = [r for r in valid if r["classification"] == "TECHNICAL WATCH"][:30]
     coverage = round(len(valid) / len(universe) * 100, 1) if universe else 0
+    error_counts = Counter((r.get("error", "Unknown error").split(": ", 1)[-1][:140]) for r in results if "error" in r)
+    print("Most common price-source errors:", error_counts.most_common(8), flush=True)
     both_masters = sources["nse"]["status"] == "ok" and sources["bse"]["status"] == "ok"
     status = "completed" if both_masters and coverage >= 80 else "partial"
     report = {
@@ -241,6 +244,8 @@ def main():
         "bse_listing_count": sources["bse"].get("count", 0),
         "scanned_count": len(valid), "failed_count": len(universe) - len(valid),
         "data_coverage_pct": coverage,
+        "price_source_status": "ok" if valid else "failed",
+        "price_source_error_summary": [{"error": msg, "count": count} for msg, count in error_counts.most_common(10)],
         "source": "Official exchange masters where accessible; Yahoo Finance price history (unofficial)",
         "method": "Technical screen: close vs SMA20, SMA20 vs SMA50, 20-session momentum and relative volume. Score is not probability or expected return.",
         "important_limit": "A partial result is not full NSE+BSE coverage. Yahoo Finance is unofficial, may be delayed or rate-limited. FII/DII, audited financials, promoter pledge, official delivery data, live news and valuation are not verified by this scan. No buy/sell recommendation.",
