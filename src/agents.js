@@ -43,8 +43,7 @@ function technical(candles,source){
  if(body/range<0.12)patterns.push("small-body / indecision candle");
  if(lower/range>0.6&&body/range<0.3)patterns.push("long lower-wick rejection");
  if(upper/range>0.6&&body/range<0.3)patterns.push("long upper-wick rejection");
- const weekly=rows.length>=100?rows.slice(-25).filter((x,i)=>i%5===4).map(x=>x.close):[];
- const weeklyTrend=weekly.length>=5?(weekly.at(-1)>avg(weekly.slice(-5))?"weekly close above 5-week average":"weekly close below 5-week average"):"weekly view unavailable";
+ const weeklyTrend="Weekly candles unavailable; this feed currently returns daily candles only.";
  const checks=[
   ["Close above SMA20",close>sma20],["SMA20 above SMA50",sma20>sma50],
   ["Close above EMA20",close>ema20],["EMA20 above EMA50",ema20>ema50],
