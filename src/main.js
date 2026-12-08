@@ -39,29 +39,38 @@ document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",(
 render();
 
 
+let lastScanActivityKey="";
 async function loadAutomaticScan(){
  const meta=$("scanMeta"),rows=$("scanRows"),notice=$("scanNotice");
  try{
   const response=await fetch("./docs/latest-scan.json?refresh="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("Saved scan is not available yet.");
   const data=await response.json();
+  const hasRun=Boolean(data.generated_at)&&data.scan_status!=="not_run_yet";
   meta.innerHTML=[
-   "Status: "+(data.scan_status||"unknown"),
-   "Universe: "+(data.universe_count??"—"),
-   "NSE listings: "+(data.nse_listing_count??"—"),
-   "BSE listings: "+(data.bse_listing_count??"—"),
-   "Scanned: "+(data.scanned_count??0),
-   "Coverage: "+(data.data_coverage_pct??0)+"%",
-   "Failed: "+(data.failed_count??0),
-   "Updated: "+(data.generated_at?new Date(data.generated_at).toLocaleString():"Not run")
+   "Status: "+(hasRun?(data.scan_status||"unknown"):"Waiting for first scan"),
+   "Universe: "+(hasRun?(data.universe_count??"—"):"Not loaded"),
+   "NSE listings: "+(hasRun?(data.nse_listing_count??"—"):"—"),
+   "BSE listings: "+(hasRun?(data.bse_listing_count??"—"):"—"),
+   "Scanned: "+(hasRun?(data.scanned_count??0):"—"),
+   "Coverage: "+(hasRun?(data.data_coverage_pct??0)+"%":"—"),
+   "Failed: "+(hasRun?(data.failed_count??0):"—"),
+   "Updated: "+(hasRun?new Date(data.generated_at).toLocaleString():"Not run")
   ].map(x=>"<span>"+safe(x)+"</span>").join("");
-  const candidates=(data.candidates||[]).slice(0,10);
-  rows.innerHTML=candidates.length?candidates.map((x,i)=>"<tr><td>"+(i+1)+". "+safe(x.symbol)+" <small>("+safe((x.exchanges||[]).join("+"))+")</small></td><td>"+x.score+"/100</td><td>"+x.last_close+"</td><td>"+(x.return_20d_pct>0?"+":"")+x.return_20d_pct+"%</td><td>"+(x.relative_volume==null?"—":x.relative_volume+"x")+"</td><td class='candidate'>"+safe(x.classification)+"</td></tr>").join(""):"<tr><td colspan='6'>No stocks passed all three core trend checks in the latest scan. No forced picks.</td></tr>";
-  notice.textContent=data.important_limit||data.method||"Technical scan results only.";
-  logActivity("Latest exchange-wide scan loaded: "+(data.scanned_count||0)+" of "+(data.universe_count||0)+" companies have price data.");
+  const candidates=hasRun?(data.candidates||[]).slice(0,10):[];
+  rows.innerHTML=candidates.length?candidates.map((x,i)=>"<tr><td>"+(i+1)+". "+safe(x.symbol)+" <small>("+safe((x.exchanges||[]).join("+"))+")</small></td><td>"+x.score+"/100</td><td>"+x.last_close+"</td><td>"+(x.return_20d_pct>0?"+":"")+x.return_20d_pct+"%</td><td>"+(x.relative_volume==null?"—":x.relative_volume+"x")+"</td><td class='candidate'>"+safe(x.classification)+"</td></tr>").join(""):"<tr><td colspan='6'>"+(hasRun?"No stocks passed all three core trend checks in the latest scan. No forced picks.":"The first scheduled scan has not completed. No market coverage or stock results are available yet.")+"</td></tr>";
+  notice.textContent=hasRun?(data.important_limit||data.method||"Technical scan results only."):"No completed scan is published yet. Start it from GitHub → Actions → StockMind scheduled market scan → Run workflow.";
+  const activityKey=hasRun?(data.generated_at+"|"+data.scanned_count+"|"+data.universe_count):"waiting";
+  if(activityKey!==lastScanActivityKey){
+   lastScanActivityKey=activityKey;
+   if(hasRun)logActivity("Saved scan loaded: "+data.scanned_count+" of "+data.universe_count+" companies have price data (coverage "+data.data_coverage_pct+"%).");
+   else logActivity("Waiting for the first successful exchange-universe scan. No scan result has been published yet.");
+  }
  }catch(error){
-  meta.innerHTML="<span>Waiting for first successful scheduled scan</span>";
-  notice.textContent=error.message+" Open GitHub → Actions → StockMind scheduled market scan and run it once manually if needed.";
+  meta.innerHTML="<span>Scan status unavailable</span>";
+  notice.textContent=error.message+" Open GitHub → Actions → StockMind scheduled market scan and check the latest run.";
+  if(lastScanActivityKey!=="error")logActivity("Could not load saved scan: "+error.message);
+  lastScanActivityKey="error";
  }
 }
 loadAutomaticScan();
