@@ -8,7 +8,7 @@ on:
       - '.github/workflows/market-scan.yml'
       - 'scripts/scan_market.py'
   schedule:
-    # One reliable daily full-universe attempt after the Indian cash-market close (16:45 IST).
+    # Daily after Indian cash-market close. GitHub schedules are best-effort.
     - cron: "15 11 * * 1-5"
 
 permissions:
@@ -39,21 +39,39 @@ jobs:
         continue-on-error: true
         run: python -u scripts/scan_market.py
 
-      - name: Publish latest scan status and results
+      - name: Publish scan report through GitHub Contents API
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/latest-scan.json
-          if git diff --cached --quiet; then
-            echo "No scan report changes to publish"
-          else
-            git commit -m "chore: publish latest StockMind scan report"
-            git push
-          fi
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = 'docs/latest-scan.json';
+            const content = Buffer.from(fs.readFileSync(path)).toString('base64');
+            let sha;
+            try {
+              const current = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path,
+                ref: 'Main'
+              });
+              if (!Array.isArray(current.data)) sha = current.data.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path,
+              message: 'chore: publish latest StockMind scan report',
+              content,
+              branch: 'Main',
+              ...(sha ? { sha } : {})
+            });
+            core.info('Published scan report to Main using the GitHub Contents API.');
 
       - name: Mark workflow failed if scanner failed
         if: steps.scan.outcome == 'failure'
         run: |
-          echo "The scanner failed. Check the scan step logs and docs/latest-scan.json for the source error."
+          echo "The scanner could not retrieve usable market data. See docs/latest-scan.json for source errors."
           exit 1
