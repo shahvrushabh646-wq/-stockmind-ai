@@ -50,6 +50,13 @@ async function loadAutomaticScan(){
   if(!response.ok)throw new Error("Saved scan is not available yet.");
   const data=await response.json();
   const hasRun=Boolean(data.generated_at)&&data.scan_status!=="not_run_yet";
+  let latestRun=null;
+  try{
+   const wr=await fetch("https://api.github.com/repos/shahvrushabh646-wq/-stockmind-ai/actions/workflows/445386973/runs?per_page=1",{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}});
+   if(wr.ok){const wd=await wr.json();latestRun=wd.workflow_runs?.[0]||null;}
+  }catch(_){}
+  const scanRunning=latestRun&&["queued","in_progress"].includes(latestRun.status);
+  const scanFailed=latestRun&&latestRun.status==="completed"&&latestRun.conclusion!=="success";
   meta.innerHTML=[
    "Status: "+(hasRun?(data.scan_status||"unknown"):"Waiting for first scan"),
    "Universe: "+(hasRun?(data.universe_count??"—"):"Not loaded"),
@@ -62,7 +69,15 @@ async function loadAutomaticScan(){
   ].map(x=>"<span>"+safe(x)+"</span>").join("");
   const candidates=hasRun?(data.candidates||[]).slice(0,10):[];
   rows.innerHTML=candidates.length?candidates.map((x,i)=>"<tr><td>"+(i+1)+". "+safe(x.symbol)+" <small>("+safe((x.exchanges||[]).join("+"))+")</small></td><td>"+x.score+"/100</td><td>"+x.last_close+"</td><td>"+(x.return_20d_pct>0?"+":"")+x.return_20d_pct+"%</td><td>"+(x.relative_volume==null?"—":x.relative_volume+"x")+"</td><td class='candidate'>"+safe(x.classification)+"</td></tr>").join(""):"<tr><td colspan='6'>"+(hasRun?"No stocks passed all three core trend checks in the latest scan. No forced picks.":"The first scheduled scan has not completed. No market coverage or stock results are available yet.")+"</td></tr>";
-  notice.textContent=hasRun?(data.important_limit||data.method||"Technical scan results only."):"No successful scan report is published yet. The scheduled workflow may have failed or not run. Check the latest run in GitHub Actions; do not interpret this empty state as zero market candidates.";
+  const reportNotice=hasRun?(data.important_limit||data.method||"Technical scan results only."):"No successful scan report has been published yet. No market coverage or candidate count can be assumed.";
+  if(scanRunning){
+   const started=latestRun.run_started_at||latestRun.created_at;
+   notice.textContent="AUTOMATIC SCAN "+latestRun.status.toUpperCase()+" · Started "+new Date(started).toLocaleString()+". The scanner is still processing the exchange universe; results will appear after the report is published. "+(hasRun?"Previous published report remains visible. ":"")+"Live workflow: https://github.com/shahvrushabh646-wq/-stockmind-ai/actions/runs/"+latestRun.id;
+  }else if(scanFailed){
+   notice.textContent="LATEST AUTOMATIC SCAN FAILED ("+(latestRun.conclusion||"unknown")+"). No fresh scan result has been published. Open GitHub Actions to inspect the scanner and data-source errors: "+latestRun.html_url;
+  }else{
+   notice.textContent=reportNotice+(hasRun?"":" Check the latest workflow in GitHub Actions before assuming the scan has run.");
+  }
   const activityKey=hasRun?(data.generated_at+"|"+data.scanned_count+"|"+data.universe_count):"waiting";
   if(activityKey!==lastScanActivityKey){
    lastScanActivityKey=activityKey;
