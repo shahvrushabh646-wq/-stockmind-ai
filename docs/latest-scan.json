@@ -1,19 +1,742 @@
 {
   "product": "StockMind AI",
-  "scan_status": "not_run_yet",
-  "generated_at": null,
-  "universe": "Not loaded — first successful NSE + BSE scan pending",
-  "nse_sme_included": null,
-  "universe_count": null,
-  "nse_listing_count": null,
-  "bse_listing_count": null,
-  "scanned_count": null,
-  "failed_count": null,
-  "data_coverage_pct": null,
-  "source": "No scan has completed yet.",
-  "method": "No technical scan data is available until the GitHub Actions workflow completes successfully.",
-  "important_limit": "This is an empty placeholder, not a market scan. No company coverage, price history, or candidate list is available yet. Run the StockMind scheduled market scan workflow manually and check its logs before relying on results.",
+  "scan_status": "partial",
+  "generated_at": "2026-12-08T12:17:05.333176+00:00",
+  "timezone_note": "Timestamp is UTC; dashboard displays local time.",
+  "universe": "Active NSE and/or BSE equity listings, deduplicated by ISIN where available",
+  "nse_sme_included": true,
+  "source_status": {
+    "nse": {
+      "status": "ok",
+      "main_count": 2642,
+      "sme_count": 584,
+      "error": null,
+      "count": 3226
+    },
+    "bse": {
+      "status": "unavailable",
+      "count": 0,
+      "error": "Request failed after 3 attempts: HTTP Error 403: Forbidden"
+    }
+  },
+  "universe_count": 3226,
+  "nse_listing_count": 3226,
+  "bse_listing_count": 0,
+  "scanned_count": 0,
+  "failed_count": 3226,
+  "data_coverage_pct": 0.0,
+  "price_source_status": "failed",
+  "price_source_error_summary": [
+    {
+      "error": "Request failed after 2 attempts: HTTP Error 429: Too Many Requests",
+      "count": 3226
+    }
+  ],
+  "source": "Official exchange masters where accessible; Yahoo Finance price history (unofficial)",
+  "method": "Technical screen: close vs SMA20, SMA20 vs SMA50, 20-session momentum and relative volume. Score is not probability or expected return.",
+  "important_limit": "A partial result is not full NSE+BSE coverage. Yahoo Finance is unofficial, may be delayed or rate-limited. FII/DII, audited financials, promoter pledge, official delivery data, live news and valuation are not verified by this scan. No buy/sell recommendation.",
   "candidates": [],
   "top_ranked": [],
-  "errors": []
+  "errors": [
+    {
+      "symbol": "3MINDIA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "3MINDIA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "360ONE",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "360ONE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "20MICRONS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "20MICRONS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "3BBLACKBIO",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "3BBLACKBIO.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "3PLAND",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "3PLAND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "21STCENMGM",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "21STCENMGM.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "3IINFOLTD",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "3IINFOLTD.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "5PAISA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "5PAISA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "63MOONS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "63MOONS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "A2ZINFRA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "A2ZINFRA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AADHARHFC",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AADHARHFC.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AAATECH",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AAATECH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AARNAV",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARNAV.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AAKASH",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AAKASH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AARON",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARON.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AAREYDRUGS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AAREYDRUGS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AARTECH",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARTECH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AARTIPHARM",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARTIPHARM.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AARTIDRUGS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARTIDRUGS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AARTIIND",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARTIIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AAVAS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AAVAS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AASTHA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AASTHA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AARTISURF",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARTISURF.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABAN",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABAN.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AARVI",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARVI.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABBOTINDIA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABBOTINDIA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABANSENT",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABANSENT.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABCAPITAL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABB",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABB.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABCIND",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABCIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABMINTLLTD",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABMINTLLTD.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABFRL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABFRL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABLBL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABLBL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABDL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABDL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABINFRA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABINFRA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABREL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABREL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABMKNO",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABMKNO.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACC",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACC.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACCELYA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACCELYA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ABSLAMC",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABSLAMC.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACCURACY",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACCURACY.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACE",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACEINTEG",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACEINTEG.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACEVECTOR",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACEVECTOR.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACGL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACGL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACI",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACI.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACMESOLAR",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACMESOLAR.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACUTAAS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACUTAAS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ACSTECH",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACSTECH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADANIENSOL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADANIGREEN",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADANIGREEN.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADANIPORTS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADANIENT",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADANIENT.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADANIPOWER.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADDIND",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADDIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADROITIND",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADROITIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADROITINFO",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADROITINFO.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADFFOODS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADFFOODS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADOR",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADOR.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADSL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADSL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADVAIT",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADVAIT.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADVENZYMES",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADVENZYMES.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADVANCE",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADVANCE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AEGISLOG",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEGISLOG.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AEGISVOPAK",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEGISVOPAK.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADVANIHOTR",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADVANIHOTR.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADVENTHTL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADVENTHTL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "ADVIKCA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADVIKCA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AEPL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEPL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AEROENTER",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEROENTER.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AEQUS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEQUS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AEROFLEX",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEROFLEX.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AEROPLANE",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEROPLANE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AERONEU",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AERONEU.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AFCONS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AFCONS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AETHER",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AETHER.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AFFLE",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AFFLE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AFFORDABLE",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AFFORDABLE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGARWALEYE",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGARWALEYE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AFIL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AFIL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGASTYAEN",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGASTYAEN.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AFSL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AFSL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGI",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGI.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGARIND",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGARIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGIIL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGIIL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGRITECH",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGRITECH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGROPHOS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGROPHOS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AHLADA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AHLADA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGSTRA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGSTRA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AGOL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGOL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AHCL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AHCL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AHLWEST",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AHLWEST.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AIAENG",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AIAENG.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AHLEAST",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AHLEAST.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AHLUCONT",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AHLUCONT.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AIIL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AIIL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "symbol": "AIROLAM",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AIROLAM.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+    }
+  ]
 }
