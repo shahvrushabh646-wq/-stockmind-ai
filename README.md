@@ -37,3 +37,11 @@ Import this GitHub repository into Vercel. Framework preset: **Other**. Build co
 The starter uses public Yahoo Finance chart endpoints where browser access is permitted. These are unofficial, may be delayed, rate-limited, blocked by CORS, or unavailable. A successful price-history response is not a substitute for NSE/BSE filings. FII/DII, promoter pledge, financial statements, delivery data and corporate announcements are marked **Not verified / unavailable** unless a reliable source adapter is added and validated.
 
 Do not use this app as an automated trading system. Verify all information with NSE, BSE and company filings before making decisions. StockMind is educational research software, not investment advice.
+
+
+## Automatic NIFTY 200 screening
+A GitHub Actions workflow is included at `.github/workflows/market-scan.yml`. It schedules a technical scan on weekdays during the Indian cash-market session and once after the close. It can also be started manually from the repository's **Actions** tab using **StockMind scheduled market scan → Run workflow**.
+
+The Python scanner fetches the current NIFTY 200 constituent CSV from Nifty Indices and attempts daily price/volume history from Yahoo Finance's public chart endpoint. It writes `docs/latest-scan.json`; the Vercel dashboard reads this file and refreshes the displayed snapshot every two minutes. GitHub Actions scheduling is best-effort, not a guaranteed real-time service. The public Yahoo endpoint is unofficial and can be blocked, delayed, or rate-limited.
+
+**Important:** this scheduled job is a technical shortlist, not ten autonomous AI analysts and not a buy/sell signal. It does not yet verify audited financials, valuation, official FII/DII shareholding, promoter pledge, NSE/BSE delivery statistics, or current news. No trade is recommended from the score alone. The dashboard must show missing data honestly.
