@@ -1,6 +1,6 @@
 # StockMind AI
 
-A mobile-first Indian equity research workspace for NIFTY 200 stocks. StockMind has ten separate specialist research modules and a lead report. The current modules are transparent rule-based scaffolding, not ten autonomous LLMs. The current default outcome is **NO TRADE** when critical evidence is missing.
+A mobile-first Indian equity research workspace for Indian listed equities. StockMind has ten separate specialist research modules and a lead report. The current modules are transparent rule-based scaffolding, not ten autonomous LLMs. The current default outcome is **NO TRADE** when critical evidence is missing.
 
 ## Design goals
 - Free to host as a static site on Vercel; no paid API keys required.
