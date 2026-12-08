@@ -49,3 +49,10 @@ The Python scanner fetches the current NIFTY 200 constituent CSV from Nifty Indi
 
 ## Expanded NSE + BSE universe
 The scheduled universe builder now combines the official NSE active equity master with BSE's active equity scrip list and deduplicates cross-listed companies by ISIN where available. Eligible equity series include main-board and SME equity; ETFs, mutual funds, debt and preference instruments are excluded. BSE-exclusive records are represented by their BSE scrip code for price-history lookup. The public Yahoo Finance chart endpoint remains unofficial and may not provide reliable history for every BSE-exclusive security. Coverage is reported; a partial data pull must never be described as a complete market scan.
+
+
+## Specialist research sources
+The dashboard now provides source links on each of the ten agent cards and repeats them beside each agent's findings. See [docs/AGENT_SOURCES.md](docs/AGENT_SOURCES.md) for the full source map and evidence protocol. Official NSE/BSE/SEBI/company disclosures are preferred; Screener, Tickertape, Trendlyne, TradingView and media are secondary cross-checks. These links are research references, not an assertion that the app has automatically fetched every source. Only the technical price-history calculation is currently automated in the manual stock research flow; the other nine source-ingestion connectors remain future work.
+
+## Price endpoint fix
+The manual price-history request now goes through `/api/price` on Vercel to avoid direct browser-to-Yahoo CORS failures. NSE symbols are normalized to `.NS`; numeric BSE scrip codes are normalized to `.BO`. Yahoo Finance remains unofficial and may be delayed or unavailable.
