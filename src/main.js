@@ -23,15 +23,18 @@ async function start(symbol){
  if(running)return;running=true;btn.disabled=true;status.textContent="Researching "+symbol+"…";$("report").classList.add("hidden");
  const states=Object.fromEntries(AGENTS.map(a=>[a.id,"standby"]));states.technical="running";render(states);
  logActivity("Research task accepted for "+symbol+".");
- logActivity("Technical Trend agent is requesting daily price history.");
+ logActivity("Candle Analyst is requesting six months of daily OHLCV history.");
  let market=null,error=null;try{market=await getPriceHistory(symbol);}catch(e){error=e.message;}
- states.technical=market?.candles?.length>=50?"done":"unavailable";render(states);
- logActivity(market?.candles?.length>=50?"Technical agent received price candles and calculated trend measures.":"Technical agent could not verify price history: "+(error||"insufficient candles")+".");
  const agents=runAgents(market?.candles,market?.source);
- for(const a of AGENTS){if(a.id!=="technical")states[a.id]="unavailable";}render(states);
- logActivity("Other specialist roles returned explicit data gaps; no unconnected source was treated as verified.");
- logActivity("Lead analyst is compiling the evidence and risk checklist.");
- display(makeReport(symbol,market,agents,error));status.textContent=error?"Finished with source warning":"Research completed · evidence gaps disclosed";logActivity("Research report published. Verdict: "+$("verdict").textContent+".");
+ states.technical=market?.candles?.length>=50?"done":"unavailable";
+ states.volume=market?.candles?.length>=22?"done":"unavailable";
+ for(const a of AGENTS){if(!["technical","volume"].includes(a.id))states[a.id]="unavailable";}
+ render(states);
+ logActivity(market?.candles?.length>=50?"Candle Analyst calculated trend, RSI, MACD, Bollinger Bands, ATR, relative volume, basic candle patterns and scenario levels.":"Candle Analyst could not verify sufficient daily OHLCV history: "+(error||"insufficient candles")+".");
+ logActivity(market?.candles?.length>=22?"Volume Analyst calculated chart relative volume; official delivery data remains unverified.":"Volume Analyst could not calculate relative volume.");
+ logActivity("Eight other specialist data feeds are not connected; missing evidence is disclosed, not fabricated.");
+ logActivity("Lead analyst is compiling the technical view and risk checklist.");
+ display(makeReport(symbol,market,agents,error));status.textContent=error?"Finished with source warning":"Technical research completed · other evidence feeds missing";logActivity("Research report published. Verdict: "+$("verdict").textContent+".");
  running=false;btn.disabled=false;
 }
 form?.addEventListener("submit",e=>{e.preventDefault();const s=$("symbol").value.trim();if(s)start(s);});
