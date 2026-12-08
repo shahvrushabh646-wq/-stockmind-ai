@@ -1,0 +1,16 @@
+{
+  "product": "StockMind AI",
+  "scan_status": "not_run_yet",
+  "generated_at": null,
+  "universe": "NIFTY 200",
+  "universe_count": 200,
+  "scanned_count": 0,
+  "failed_count": 0,
+  "data_coverage_pct": 0,
+  "source": "No scan has completed yet.",
+  "method": "Scheduled technical screening will publish here.",
+  "important_limit": "No candidates until a real scheduled scan completes. FII/DII, promoter pledge, financials, delivery, news and valuation are not yet integrated.",
+  "candidates": [],
+  "top_ranked": [],
+  "errors": []
+}
