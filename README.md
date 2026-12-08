@@ -1,6 +1,6 @@
 # StockMind AI
 
-A mobile-first Indian equity research workspace for NIFTY 200 stocks. StockMind coordinates 10 specialist research agents and produces an evidence-led report with a clear **BUY SETUP / SELL SETUP / WATCHLIST / NO TRADE** outcome.
+A mobile-first Indian equity research workspace for NIFTY 200 stocks. StockMind has ten separate specialist research modules and a lead report. The current modules are transparent rule-based scaffolding, not ten autonomous LLMs. The current default outcome is **NO TRADE** when critical evidence is missing.
 
 ## Design goals
 - Free to host as a static site on Vercel; no paid API keys required.
