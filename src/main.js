@@ -8,7 +8,7 @@ const status=$("runStatus");
 let mode="both",running=false;
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function logActivity(message){const box=$("activityLog");if(!box)return;const p=document.createElement("p");p.textContent=new Date().toLocaleTimeString()+" · "+message;box.prepend(p);while(box.children.length>12)box.lastElementChild.remove();}
-function render(states={}){grid.innerHTML=AGENTS.map((a,i)=>{const links=AGENT_SOURCES[a.id]||[];return '<div class="agent '+(states[a.id]==="running"?"active":"")+'"><span class="num">AGENT '+String(i+1).padStart(2,"0")+'</span><b>'+safe(a.name)+'</b><small>'+safe(a.role)+'</small><div class="state">'+(states[a.id]==="done"?"✓ Completed":states[a.id]==="running"?"◌ Working":states[a.id]==="unavailable"?"! Source not connected":"○ Standby")+'</div><div class="agentlinks">'+links.map(x=>'<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">'+safe(x.label)+'</a>').join("")+'</div></div>';}).join("");}
+function render(states={}){states=Object.fromEntries(AGENTS.map(a=>[a.id,states[a.id]||"unavailable"]));grid.innerHTML=AGENTS.map((a,i)=>{const links=AGENT_SOURCES[a.id]||[];return '<div class="agent '+(states[a.id]==="running"?"active":"")+'"><span class="num">AGENT '+String(i+1).padStart(2,"0")+'</span><b>'+safe(a.name)+'</b><small>'+safe(a.role)+'</small><div class="state">'+(states[a.id]==="done"?"✓ Completed":states[a.id]==="running"?"◌ Working":states[a.id]==="unavailable"?"! Source not connected":"○ Standby")+'</div><div class="agentlinks">'+links.map(x=>'<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">'+safe(x.label)+'</a>').join("")+'</div></div>';}).join("");}
 function display(r){
  $("report").classList.remove("hidden");$("reportTitle").textContent=r.symbol+" · Research report";$("reportTime").textContent="Generated "+r.generated+" · "+r.source;
  $("verdict").textContent=r.verdict;$("summary").textContent=r.summary;
@@ -21,7 +21,7 @@ function display(r){
 }
 async function start(symbol){
  if(running)return;running=true;btn.disabled=true;status.textContent="Researching "+symbol+"…";$("report").classList.add("hidden");
- const states=Object.fromEntries(AGENTS.map(a=>[a.id,"standby"]));states.technical="running";render(states);
+ const states=Object.fromEntries(AGENTS.map(a=>[a.id,"unavailable"]));states.technical="running";render(states);
  logActivity("Research task accepted for "+symbol+".");
  logActivity("Candle Analyst is requesting six months of daily OHLCV history.");
  let market=null,error=null;try{market=await getPriceHistory(symbol);}catch(e){error=e.message;}
@@ -62,7 +62,7 @@ async function loadAutomaticScan(){
   ].map(x=>"<span>"+safe(x)+"</span>").join("");
   const candidates=hasRun?(data.candidates||[]).slice(0,10):[];
   rows.innerHTML=candidates.length?candidates.map((x,i)=>"<tr><td>"+(i+1)+". "+safe(x.symbol)+" <small>("+safe((x.exchanges||[]).join("+"))+")</small></td><td>"+x.score+"/100</td><td>"+x.last_close+"</td><td>"+(x.return_20d_pct>0?"+":"")+x.return_20d_pct+"%</td><td>"+(x.relative_volume==null?"—":x.relative_volume+"x")+"</td><td class='candidate'>"+safe(x.classification)+"</td></tr>").join(""):"<tr><td colspan='6'>"+(hasRun?"No stocks passed all three core trend checks in the latest scan. No forced picks.":"The first scheduled scan has not completed. No market coverage or stock results are available yet.")+"</td></tr>";
-  notice.textContent=hasRun?(data.important_limit||data.method||"Technical scan results only."):"No completed scan is published yet. Start it from GitHub → Actions → StockMind scheduled market scan → Run workflow.";
+  notice.textContent=hasRun?(data.important_limit||data.method||"Technical scan results only."):"No successful scan report is published yet. The scheduled workflow may have failed or not run. Check the latest run in GitHub Actions; do not interpret this empty state as zero market candidates.";
   const activityKey=hasRun?(data.generated_at+"|"+data.scanned_count+"|"+data.universe_count):"waiting";
   if(activityKey!==lastScanActivityKey){
    lastScanActivityKey=activityKey;
@@ -71,7 +71,7 @@ async function loadAutomaticScan(){
   }
  }catch(error){
   meta.innerHTML="<span>Scan status unavailable</span>";
-  notice.textContent=error.message+" Open GitHub → Actions → StockMind scheduled market scan and check the latest run.";
+  notice.textContent="Saved scan could not be loaded: "+error.message+" Check the latest StockMind scheduled market scan run in GitHub Actions.";
   if(lastScanActivityKey!=="error")logActivity("Could not load saved scan: "+error.message);
   lastScanActivityKey="error";
  }
