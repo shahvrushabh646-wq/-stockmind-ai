@@ -1,7 +1,7 @@
 {
   "product": "StockMind AI",
   "scan_status": "partial",
-  "generated_at": "2026-12-08T12:17:05.333176+00:00",
+  "generated_at": "2026-12-08T12:38:46.528609+00:00",
   "timezone_note": "Timestamp is UTC; dashboard displays local time.",
   "universe": "Active NSE and/or BSE equity listings, deduplicated by ISIN where available",
   "nse_sme_included": true,
@@ -28,7 +28,7 @@
   "price_source_status": "failed",
   "price_source_error_summary": [
     {
-      "error": "Request failed after 2 attempts: HTTP Error 429: Too Many Requests",
+      "error": "query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:",
       "count": 3226
     }
   ],
@@ -39,704 +39,704 @@
   "top_ranked": [],
   "errors": [
     {
-      "symbol": "3MINDIA",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "3MINDIA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "360ONE",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "360ONE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "20MICRONS",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "20MICRONS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
       "symbol": "3BBLACKBIO",
       "exchanges": [
         "NSE"
       ],
-      "error": "3BBLACKBIO.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "3PLAND",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "3PLAND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "3BBLACKBIO.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "21STCENMGM",
       "exchanges": [
         "NSE"
       ],
-      "error": "21STCENMGM.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "3IINFOLTD",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "3IINFOLTD.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "21STCENMGM.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "5PAISA",
       "exchanges": [
         "NSE"
       ],
-      "error": "5PAISA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "5PAISA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "63MOONS",
+      "symbol": "3IINFOLTD",
       "exchanges": [
         "NSE"
       ],
-      "error": "63MOONS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "3IINFOLTD.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "3PLAND",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "3PLAND.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "360ONE",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "360ONE.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "20MICRONS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "20MICRONS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "3MINDIA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "3MINDIA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "A2ZINFRA",
       "exchanges": [
         "NSE"
       ],
-      "error": "A2ZINFRA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "A2ZINFRA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "63MOONS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "63MOONS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AADHARHFC",
       "exchanges": [
         "NSE"
       ],
-      "error": "AADHARHFC.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AADHARHFC.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AAATECH",
       "exchanges": [
         "NSE"
       ],
-      "error": "AAATECH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AARNAV",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AARNAV.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AAATECH.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AAKASH",
       "exchanges": [
         "NSE"
       ],
-      "error": "AAKASH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AARON",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AARON.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AAKASH.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AAREYDRUGS",
       "exchanges": [
         "NSE"
       ],
-      "error": "AAREYDRUGS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AAREYDRUGS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AARNAV",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARNAV.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AARON",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AARON.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AARTECH",
       "exchanges": [
         "NSE"
       ],
-      "error": "AARTECH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AARTIPHARM",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AARTIPHARM.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AARTIDRUGS",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AARTIDRUGS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AARTECH.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AARTIIND",
       "exchanges": [
         "NSE"
       ],
-      "error": "AARTIIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AARTIIND.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "AAVAS",
+      "symbol": "AARTIDRUGS",
       "exchanges": [
         "NSE"
       ],
-      "error": "AAVAS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AASTHA",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AASTHA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AARTISURF",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AARTISURF.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "ABAN",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "ABAN.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AARTIDRUGS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AARVI",
       "exchanges": [
         "NSE"
       ],
-      "error": "AARVI.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AARVI.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ABBOTINDIA",
+      "symbol": "AARTISURF",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABBOTINDIA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AARTISURF.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ABANSENT",
+      "symbol": "AASTHA",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABANSENT.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AASTHA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ABCAPITAL",
+      "symbol": "AARTIPHARM",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABCAPITAL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AARTIPHARM.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AAVAS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AAVAS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ABB",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABB.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABB.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ABCIND",
+      "symbol": "ABANSENT",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABCIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABANSENT.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ABMINTLLTD",
+      "symbol": "ABAN",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABMINTLLTD.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABAN.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ABFRL",
+      "symbol": "ABCAPITAL",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABFRL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "ABLBL",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "ABLBL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABCAPITAL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ABDL",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABDL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABDL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ABBOTINDIA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABBOTINDIA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ABCIND",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABCIND.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ABFRL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ABFRL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ABINFRA",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABINFRA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "ABREL",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "ABREL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABINFRA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ABMKNO",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABMKNO.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABMKNO.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ACC",
+      "symbol": "ABLBL",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACC.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABLBL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ACCELYA",
+      "symbol": "ABREL",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACCELYA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABREL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ABSLAMC",
       "exchanges": [
         "NSE"
       ],
-      "error": "ABSLAMC.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABSLAMC.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ACCURACY",
+      "symbol": "ABMINTLLTD",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACCURACY.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ABMINTLLTD.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ACC",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACC.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ACCELYA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACCELYA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ACE",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ACE.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ACCURACY",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACCURACY.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ACEINTEG",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACEINTEG.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "ACL",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "ACL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ACEINTEG.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ACEVECTOR",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACEVECTOR.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "ACGL",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "ACGL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ACEVECTOR.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ACI",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACI.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ACI.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ACGL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACGL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ACMESOLAR",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACMESOLAR.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ACMESOLAR.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ACL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ACL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ACUTAAS",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACUTAAS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ACUTAAS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ACSTECH",
       "exchanges": [
         "NSE"
       ],
-      "error": "ACSTECH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "ADANIENSOL",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "ADANIENSOL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "ADANIGREEN",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "ADANIGREEN.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "ADANIPORTS",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "ADANIPORTS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ACSTECH.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ADANIENT",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADANIENT.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADANIENT.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ADANIPOWER",
+      "symbol": "ADANIENSOL",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADANIPOWER.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADANIENSOL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ADL",
+      "symbol": "ADANIPORTS",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADANIPORTS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ADDIND",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADDIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADDIND.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ADROITIND",
+      "symbol": "ADANIPOWER",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADROITIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADANIPOWER.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ADROITINFO",
+      "symbol": "ADANIGREEN",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADROITINFO.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADANIGREEN.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ADFFOODS",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADFFOODS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADFFOODS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ADOR",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADOR.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADOR.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ADSL",
+      "symbol": "ADL",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADSL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ADROITIND",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADROITIND.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ADVAIT",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADVAIT.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADVAIT.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "ADVENZYMES",
+      "symbol": "ADROITINFO",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADVENZYMES.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADROITINFO.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ADSL",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADSL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ADVANCE",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADVANCE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AEGISLOG",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AEGISLOG.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AEGISVOPAK",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AEGISVOPAK.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADVANCE.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ADVANIHOTR",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADVANIHOTR.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADVANIHOTR.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ADVENTHTL",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADVENTHTL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADVENTHTL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "ADVENZYMES",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "ADVENZYMES.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AEGISLOG",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEGISLOG.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "ADVIKCA",
       "exchanges": [
         "NSE"
       ],
-      "error": "ADVIKCA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "ADVIKCA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AEGISVOPAK",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEGISVOPAK.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AEPL",
       "exchanges": [
         "NSE"
       ],
-      "error": "AEPL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AEROENTER",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AEROENTER.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AEPL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AEQUS",
       "exchanges": [
         "NSE"
       ],
-      "error": "AEQUS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AEQUS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AEROENTER",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AEROENTER.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AEROFLEX",
       "exchanges": [
         "NSE"
       ],
-      "error": "AEROFLEX.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AEROPLANE",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AEROPLANE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AEROFLEX.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AERONEU",
       "exchanges": [
         "NSE"
       ],
-      "error": "AERONEU.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AERONEU.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "AFCONS",
+      "symbol": "AEROPLANE",
       "exchanges": [
         "NSE"
       ],
-      "error": "AFCONS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AEROPLANE.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AETHER",
       "exchanges": [
         "NSE"
       ],
-      "error": "AETHER.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AETHER.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AFCONS",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AFCONS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AFFLE",
       "exchanges": [
         "NSE"
       ],
-      "error": "AFFLE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AFFORDABLE",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AFFORDABLE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AGARWALEYE",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AGARWALEYE.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AFFLE.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AFIL",
       "exchanges": [
         "NSE"
       ],
-      "error": "AFIL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AFIL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "AGASTYAEN",
+      "symbol": "AFFORDABLE",
       "exchanges": [
         "NSE"
       ],
-      "error": "AGASTYAEN.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AFSL",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AFSL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AGI",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AGI.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AFFORDABLE.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AGARIND",
       "exchanges": [
         "NSE"
       ],
-      "error": "AGARIND.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AGARIND.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "AGIIL",
+      "symbol": "AFSL",
       "exchanges": [
         "NSE"
       ],
-      "error": "AGIIL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AFSL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AGARWALEYE",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGARWALEYE.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AGI",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGI.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AGASTYAEN",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGASTYAEN.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AGL",
       "exchanges": [
         "NSE"
       ],
-      "error": "AGL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AGL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "AGRITECH",
+      "symbol": "AGIIL",
       "exchanges": [
         "NSE"
       ],
-      "error": "AGRITECH.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AGIIL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AGROPHOS",
       "exchanges": [
         "NSE"
       ],
-      "error": "AGROPHOS.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AHLADA",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AHLADA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AGSTRA",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AGSTRA.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AGROPHOS.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AGOL",
       "exchanges": [
         "NSE"
       ],
-      "error": "AGOL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AGOL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AGRITECH",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGRITECH.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AGSTRA",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AGSTRA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AHCL",
       "exchanges": [
         "NSE"
       ],
-      "error": "AHCL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AHCL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "AHLWEST",
+      "symbol": "AHLADA",
       "exchanges": [
         "NSE"
       ],
-      "error": "AHLWEST.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AIAENG",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AIAENG.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AHLEAST",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AHLEAST.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "symbol": "AHLUCONT",
-      "exchanges": [
-        "NSE"
-      ],
-      "error": "AHLUCONT.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AHLADA.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
       "symbol": "AIIL",
       "exchanges": [
         "NSE"
       ],
-      "error": "AIIL.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AIIL.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     },
     {
-      "symbol": "AIROLAM",
+      "symbol": "AHLEAST",
       "exchanges": [
         "NSE"
       ],
-      "error": "AIROLAM.NS: Request failed after 2 attempts: HTTP Error 429: Too Many Requests"
+      "error": "AHLEAST.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AHLUCONT",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AHLUCONT.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AHLWEST",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AHLWEST.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AIAENG",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AIAENG.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
+    },
+    {
+      "symbol": "AIRAN",
+      "exchanges": [
+        "NSE"
+      ],
+      "error": "AIRAN.NS: query1.finance.yahoo.com: Request failed after 2 attempts: HTTP Error 429: Too Many Requests | query2.finance.yahoo.com:"
     }
   ]
 }
